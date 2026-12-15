@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Recurring task tracker — Builds by Hatim Jamali</title>
+<meta name="description" content="A Google Sheet that tracks recurring tasks, chases late ones and tells the manager, then leadership, by email."/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">H<span>H</span>J<small>BUILDS</small></a>
+  <ul>
+    <li><a href="index.html">All builds</a></li>
+    <li><a href="haakim.html">Medina</a></li>
+    <li><a href="https://hatimhjamali.github.io/hatim-jamali-portfolio/">Game design portfolio ↗</a></li>
+  </ul>
+</nav>
+
+<main class="wrap">
+
+  <a class="back" href="index.html">← All builds</a>
+  <header class="proj-hero">
+    <span class="status">Built and tested · job assignment, Dec 2026</span>
+    <h1>Recurring task tracker</h1>
+    <div class="kind">Google Sheets · Apps Script · email escalation</div>
+    <p class="lede">Daily tasks get put aside, and tasks that come every 15 or 30 days get forgotten. Either way, nobody notices until it's late. This Google Sheet makes sure someone does. It's used by the employees, their manager and leadership. I built it as a take-home assignment for an AI operations role.</p>
+  </header>
+
+  <section class="block">
+    <h2>How it works</h2>
+    <div class="flow"><div class="stage"><div><strong>One page each.</strong><span> Every employee sees only what's due for them. They do the task, type the Ticket ID in the same row and tick Done. The next one is added straight away. Nothing is typed twice.</span></div></div><div class="stage"><div><strong>Daily updates.</strong><span> Where there's no Ticket ID, the employee writes the update once. A link opens WhatsApp with the message already typed, so they pick the group and press send.</span></div></div><div class="stage"><div><strong>4 pm deadline.</strong><span> Anything not done by 4 pm goes to the manager in one email, and shows on the Manager page with a Reviewed tick and an optional reason.</span></div></div><div class="stage"><div><strong>Leadership.</strong><span> If the manager hasn't reviewed it by 11 am the next working day, or it still isn't done by 4 pm, leadership gets one email.</span></div></div><div class="stage"><div><strong>History.</strong><span> Who finished what, when, the Ticket ID, and every email sent, filled in by the script.</span></div></div></div>
+  </section>
+
+  <section class="block">
+    <h2>What it looks like</h2>
+    <p class="sub">All names and data are made up. Click a picture to see it larger.</p>
+    <div class="screens" style="grid-template-columns:1fr;">
+      <figure>
+        <img src="task-tracker-employee.png" alt="Employee B's page: one task, Portal Task A, due Monday 21 December at 4 pm, with boxes for the Ticket ID and a Done tick"/>
+        <figcaption><strong>An employee's page.</strong> A task that repeats every 7 days, already moved on to its next date.</figcaption>
+      </figure>
+      <figure>
+        <img src="task-tracker-manager.png" alt="The Manager page: five tasks with their employee, due time, status (done, overdue or due today), when the manager was emailed, a Reviewed tick, a reason and when leadership was emailed"/>
+        <figcaption><strong>The Manager page.</strong> Everyone's late work in one place, with when each email went out.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Design decisions</h2>
+    <p class="sub">Claude wrote the code. I decided how it should work, and I tested it. These are some of the changes I made along the way.</p>
+    <div class="cols"><div class="card"><strong>4 pm, not 6 pm.</strong><span>Claude first suggested 6 pm, but an email sent after 6 would only get dealt with the next day. At 4 pm, the manager still has time to ask what happened and get it done the same day.</span></div><div class="card"><strong>Weekends and holidays.</strong><span>The first plan only counted days. I asked what happens if a due date lands on a weekend or a holiday, so now it moves to the next working day by itself.</span></div><div class="card"><strong>Fewer clicks.</strong><span>The first WhatsApp link took 4 or 5 extra clicks, about 15 seconds more every day. We changed it to a direct link.</span></div><div class="card"><strong>The missed tick.</strong><span>I ticked Done on a task and it stayed on the page: Google had missed the edit. Every check now looks for missed ticks, so I ran the check and it picked mine up.</span></div><div class="card"><strong>One email per stage.</strong><span>Each late task gets at most one email to the manager and one to leadership, so the alerts don't turn into noise.</span></div></div>
+  </section>
+
+  <section class="block">
+    <h2>How I tested it</h2>
+    <p>A test clock in the settings let me move time forward without waiting days. I ran 8 tests, from a task's next date to the leadership emails. Over the full run, exactly 4 emails went out, each one when it should, and running the check again sent nothing new. The 15-minute timer then ran by itself with no extra emails.</p>
+  </section>
+
+  <section class="block">
+    <h2>Built with</h2>
+    <div class="chips"><span class="chip">Google Sheets</span><span class="chip">Apps Script</span><span class="chip">Gmail (MailApp)</span><span class="chip">Time and edit triggers</span><span class="chip">Claude Code</span></div>
+    <a class="back" href="index.html">← All builds</a>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-left">©2026 HATIM JAMALI</div>
+  <div class="footer-links">
+    <a href="https://hatimhjamali.github.io/hatim-jamali-portfolio/">Game design portfolio</a>
+    <a href="https://www.linkedin.com/in/hatim-jamali-510889212/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="mailto:hatimhjamali@gmail.com">Email</a>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<div id="zoom" role="dialog" aria-label="Enlarged screenshot"><img alt=""/></div>
+<script>
+// Click a screenshot to see it larger; click again or press Escape to close.
+const zoom = document.getElementById('zoom');
+document.querySelectorAll('.screens img').forEach((img) => {
+  img.addEventListener('click', () => {
+    zoom.querySelector('img').src = img.src;
+    zoom.querySelector('img').alt = img.alt;
+    zoom.classList.add('open');
+  });
+});
+zoom.addEventListener('click', () => zoom.classList.remove('open'));
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') zoom.classList.remove('open'); });
+</script>
+</body>
+</html>
